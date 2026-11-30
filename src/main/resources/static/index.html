@@ -8,11 +8,26 @@
 </head>
 
 <body>
-    <h1>
-        안녕! 나는 선우야.</h1>
-    <hr>
-    <p>
-        우리의 첫 번째 스프링부트 웹페이지야.</p>
+
+    <main class="chat">
+
+        <h1>레이의 AI 친구</h1>
+        
+        <ol 
+            id="messages" 
+            aria-live="polite">
+        </ol>
+
+        <form id="chat-form">
+
+            <label for="question">질문</label>
+            <input id="question" name="question" required>
+            <button type="submit">보내기</button>
+
+        </form>
+
+    </main>
+
 </body>
 
 </html>
