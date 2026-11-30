@@ -1,3 +1,4 @@
+
 package com.example.aifriend;
 
 import org.springframework.web.bind.annotation.RestController;
