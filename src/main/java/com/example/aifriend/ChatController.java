@@ -36,6 +36,15 @@ public class ChatController {
   
 // 9. 또는 요청한 웹브라우저(웹클라이언트)에게 ai결과 응답보냄
   return callContent;
-  
+
+/* 한 줄로 줄인다면
+웹 브라우저로 응답
+return chatClient
+    .prompt()
+    .user("안녕하세요")
+    .call()
+    content;
+*/
+
   }
 }
