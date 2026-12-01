@@ -2,6 +2,7 @@ package com.example.aifriend;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
@@ -40,4 +41,12 @@ public class GreetingController {
         + address + "에 살고 있구나! ^^";
 
     }
+
+    // @PathVariable : 홈페이지 URI경로에 바뀌는 데이터가 있는 경우
+    @GetMapping("/hello/{message}")
+    @ResponseBody
+    public String pathhello(@PathVariable String message) {
+        return "메세지 : " + message;
+    }
+
 }
