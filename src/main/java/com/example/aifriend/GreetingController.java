@@ -43,10 +43,12 @@ public class GreetingController {
     }
 
     // @PathVariable : 홈페이지 URI경로에 바뀌는 데이터가 있는 경우
-    @GetMapping("/hello/{message}")
+    @GetMapping("/hello/{ko}/{message}")
     @ResponseBody
-    public String pathhello(@PathVariable String message) {
-        return "메세지 : " + message;
+    public String pathhello(
+        @PathVariable String ko,
+        @PathVariable String message) {
+        return ko + " 인사말 : " + message;
     }
 
 }
