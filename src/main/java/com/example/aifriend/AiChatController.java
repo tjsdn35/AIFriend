@@ -1,6 +1,6 @@
 package com.example.aifriend;
 
-import org.springframework.ai.chat.client.ChatClient;
+//import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+/*
 // 요청한 웹브라우저에 문자열을 응답합니다.
 @RestController
 // 클래스 범위의 매핑함수가 선언되면
@@ -16,22 +17,45 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api")
 public class AiChatController {
     // 스프링웹서버가 ai클라이언트 역할을 할 변수 chatClient
-    private final ChatClient chatClient;
+    // 생성자 초기화
+      private final ChatClient chatClient;
+      
+      public AiChatController(ChatClient.Builder builder) {
+      this.chatClient = builder.build();
+      }
+      
+      
+      // http://localhost/api + /chat
+      
+      @GetMapping("/chat")
+      public String chat(
+      
+      @RequestParam(
+      name = "question", defaultValue = "안녕, AI!")
+      String question) {
+      return chatClient.prompt()
+      .user(question)
+      .call()
+      .content();
+     
+      }
+*/
 
-    public AiChatController(ChatClient.Builder builder) {
-        this.chatClient = builder.build();
+@RestController
+@RequestMapping("/api")
+public class AiChatController {
+    private final AiChatService aiChatService;
+
+    public AiChatController(AiChatService aiChatService) {
+        this.aiChatService = aiChatService;
     }
 
-
-    // http://localhost/api + /chat
     @GetMapping("/chat")
     public String chat(
-            @RequestParam(name = "question", defaultValue = "안녕, AI!") String question) {
-        return chatClient.prompt()
-                .user(question)
-                .call()
-                .content();
-
+        @RequestParam(
+            name = "question", 
+            defaultValue = "안녕, AI!") String question) {
+        return aiChatService.ask(question);
     }
 
     // 요청주소(URI: 부분주소)를 스프링컨트롤러의 메소드와 매핑
@@ -58,12 +82,11 @@ public class AiChatController {
     }
 
     // @PathVariable : 홈페이지 URI경로에 바뀌는 데이터가 있는 경우
-    @GetMapping("/hello/{ko}/{message}")
-    @ResponseBody
-    public String pathhello(
-            @PathVariable String ko,
-            @PathVariable String message) {
+@GetMapping("/hello/{ko}/{message}")
+@ResponseBody
+public String pathhello(
+    @PathVariable String ko,
+    @PathVariable String message) {
         return ko + " 인사말 : " + message;
     }
-
 }
